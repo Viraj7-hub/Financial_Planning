@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Expenditure.css">
+</head>
+
+<body>
+    <h1>Monthly Expenditure for the year 2025</h1>
+    <p>Please select respective month</p>
+    <form>
+        <div class="month_buttons">
+            <a href="monthly_expenditure_january.html?month=January"><button type="button">January<br><span
+                        id="total-january" class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_february.html"><button type="button">February<br><span id="total-february"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_march.html"><button type="button">March<br><span id="total-march"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_april.html"><button type="button">April<br><span id="total-april"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_may.html?month=May"><button type="button">May<br><span id="total-may"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_june.html?month=June"><button type="button">June<br><span id="total-june"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_july.html?month=July"><button type="button">July<br><span id="total-july"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_august.html?month=August"><button type="button">August<br><span
+                        id="total-august" class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_september.html"><button type="button">September<br><span id="total-september"
+                        class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_october.html?month=October"><button type="button">October<br><span
+                        id="total-october" class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_november.html?month=November"><button type="button">November<br><span
+                        id="total-november" class="month-amount">Loading...</span></button></a>
+            <a href="monthly_expenditure_december.html?month=December"><button type="button">December<br><span
+                        id="total-december" class="month-amount">Loading...</span></button></a>
+        </div>
+    </form>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                const response = await fetch('/api/annual_expenditure');
+                if (!response.ok) throw new Error('Failed to fetch data');
+                const data = await response.json();
+
+                const months = [
+                    "january", "february", "march", "april", "may", "june",
+                    "july", "august", "september", "october", "november", "december"
+                ];
+
+                months.forEach(month => {
+                    const span = document.getElementById(`total-${month}`);
+                    if (span) {
+                        const amount = data[month] || 0;
+                        span.textContent = `INR ${amount.toFixed(2)}`;
+                    }
+                });
+            } catch (error) {
+                console.error('Error loading annual expenditure:', error);
+                const spans = document.querySelectorAll('.month-amount');
+                spans.forEach(span => span.textContent = 'Error');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

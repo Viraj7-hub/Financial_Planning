@@ -1,0 +1,97 @@
+/* Dashboard header */
+.dash_board {
+    font-size: 50px;
+    font-weight: bold;
+    padding: 15px;
+    color: white;
+    background: linear-gradient(to right, lightgreen, lightseagreen);
+    border-bottom: 2px solid #ddd;
+    border-radius: 10px;
+    align-self: center;
+}
+
+/* Whole page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #f5fff5, #e0f7f5);
+    text-align: center;
+    color: #333;
+}
+
+/* Content wrapper */
+.content {
+    margin-top: 50px;
+}
+
+/* Welcome text */
+.welcome {
+    font-size: 22px;
+    font-weight: bold;
+}
+.animated_text {
+    font-size: 28px;
+    font-weight: bold;
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 3px solid #333;
+    width: 0;
+    animation: typewriter 4s steps(40) 1s 1 normal both,
+               blinkTextCursor 500ms steps(40) infinite normal;
+}
+
+/* typing animation */
+@keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+/* blinking cursor */
+@keyframes blinkTextCursor {
+    from { border-right-color: #333; }
+    to { border-right-color: transparent; }
+}
+/* Buttons section */
+.buttons {
+    margin-top: 20px;
+}
+
+.yearly_Expenditure_button   {
+    font-size: 16px;
+    color: white;
+    background: linear-gradient(to right, lightgreen, lightseagreen);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.logout_button {
+    position : absolute;
+    top : 20px;
+    right : 20px;
+    font-size: 16px;
+    color: white;
+    background: linear-gradient(to right, lightgreen, lightseagreen);
+    border: none;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+
+}
+.yearly_Expenditure_button ,.logout_button :hover{
+     transform: scale(1.05);
+     box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+     color : darkcyan;
+     
+}
+
+
+
+   
+

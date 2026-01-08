@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignUp Page</title>
+    <link rel = stylesheet href = "style_signup.css">
+</head>
+<body class = "signup_body">
+    <div class = "signupcontainer">
+        <h2>Sign Up</h2>
+        <form action = "http://localhost:3000/signup" method = "POST">
+            <div class="name-container">
+                <label for="username">Please enter your full name</label>
+                <br>
+                <input type="text" id="fullName" name = "username" placeholder="Please enter your name">
+            </div>
+            <div class="Emailid-container">
+                <label for="emailid">Please enter your Email Id</label>
+                <br>
+                <input type="email" id="emailid" name = "emailid" placeholder="Please enter your Emailid">
+            </div>
+            <div class="password-container">
+                <label for="password">Please enter your Password</label>
+                <br>
+                <input type="password" id="password" name = "password" placeholder="Please enter your Password">
+            </div>
+            <button type = "submit">Submit</button>
+        </form>
+        <div class="login-section">
+            <p>Already Signed Up? Click below to Login:</p>
+            <a href = "login.html">
+                <button type = "button">Login</button>
+            </a>
+        </div>
+    </div>
+</body>
+<script src = "signup.js"></script>
+</html>
